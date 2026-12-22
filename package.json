@@ -1,0 +1,16 @@
+{
+  "name": "crystal-ecom-sample",
+  "version": "1.0.0",
+  "description": "Sample crystal products e-commerce site with software factory testing",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:ci": "playwright test --reporter=list,junit,html",
+    "init-agents": "playwright init-agents --loop=claude"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "serve": "^14.2.4"
+  }
+}
