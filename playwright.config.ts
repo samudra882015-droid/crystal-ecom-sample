@@ -10,7 +10,7 @@ export default defineConfig({
     ? [['list'], ['junit', { outputFile: 'test-results/junit-results.xml' }], ['html', { open: 'never' }]]
     : [['list'], ['html']],
   use: {
-    baseURL: process.env.BASE_URL || 'http://localhost:3000',
+    baseURL: process.env.BASE_URL || 'http://127.0.0.1:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -18,8 +18,11 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'npx serve . -p 3000',
-    url: 'http://localhost:3000',
+    command: 'npx serve . -l 3000',
+    url: 'http://127.0.0.1:3000',
+    timeout: 120000,
     reuseExistingServer: !process.env.CI,
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
 });
