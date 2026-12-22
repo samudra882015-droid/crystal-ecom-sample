@@ -7,13 +7,18 @@
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #f8f9fa; }
     header { text-align: center; margin-bottom: 30px; }
-    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
     .product { background: white; border-radius: 8px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .product img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
     .product h3 { margin: 10px 0 5px; }
     .price { color: #2c7a4b; font-weight: bold; font-size: 1.2em; }
     button { background: #2c7a4b; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
     button:hover { background: #1e5a38; }
-    #cart { position: fixed; top: 20px; right: 20px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    #cart-toggle { position: fixed; top: 20px; right: 20px; background: white; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer; z-index: 10; }
+    #cart-panel { display: none; position: fixed; top: 70px; right: 20px; width: 320px; max-height: 70vh; overflow-y: auto; background: white; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 15px; z-index: 10; }
+    #cart-panel.open { display: block; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    .cart-total { margin-top: 12px; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -21,21 +26,29 @@
     <h1>Crystal Mountain Sample</h1>
     <p>Ethically sourced crystals & minerals — inspired by crystalmountain.co.nz</p>
   </header>
-  <div id="cart">Cart: <span id="cart-count">0</span> items</div>
+  <div id="cart-toggle" onclick="toggleCart()">Cart: <span id="cart-count">0</span> items</div>
+  <div id="cart-panel">
+    <h3>Your Cart</h3>
+    <div id="cart-items"></div>
+    <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+    <button onclick="toggleCart()" style="margin-top:10px; width:100%;">Close</button>
+  </div>
   <div class="products" id="products"></div>
   <script>
     const products = [
-      { id: 1, name: "Amethyst Cluster", price: 89.00, description: "Natural Brazilian amethyst cluster" },
-      { id: 2, name: "Clear Quartz Point", price: 45.00, description: "Polished clear quartz point" },
-      { id: 3, name: "Rose Quartz Heart", price: 32.00, description: "Soft pink rose quartz heart" },
-      { id: 4, name: "Black Tourmaline", price: 28.00, description: "Protective black tourmaline" },
-      { id: 5, name: "Selenite Wand", price: 55.00, description: "Charging selenite wand" }
+      { id: 1, name: "Amethyst Cluster", price: 89.00, description: "Natural Brazilian amethyst cluster", image: "https://i.etsystatic.com/17828597/r/il/b10c17/5725744846/il_fullxfull.5725744846_82i7.jpg" },
+      { id: 2, name: "Clear Quartz Point", price: 45.00, description: "Polished clear quartz point", image: "https://i.etsystatic.com/17828597/r/il/562e99/7114274199/il_fullxfull.7114274199_c5yf.jpg" },
+      { id: 3, name: "Rose Quartz Heart", price: 32.00, description: "Soft pink rose quartz heart", image: "https://i.etsystatic.com/19590129/r/il/b6c264/6418460939/il_570xN.6418460939_il3i.jpg" },
+      { id: 4, name: "Black Tourmaline", price: 28.00, description: "Protective black tourmaline", image: "https://i.ebayimg.com/images/g/0qcAAOSwg5NhuPkV/s-l1200.jpg" },
+      { id: 5, name: "Selenite Wand", price: 55.00, description: "Charging selenite wand", image: "https://i.etsystatic.com/8517529/r/il/f51bdf/2810948587/il_fullxfull.2810948587_lypi.jpg" }
     ];
     let cart = [];
+
     function render() {
       const container = document.getElementById('products');
       container.innerHTML = products.map(p => `
         <div class="product" data-testid="product-${p.id}">
+          <img src="${p.image}" alt="${p.name}">
           <h3>${p.name}</h3>
           <p>${p.description}</p>
           <div class="price">$${p.price.toFixed(2)}</div>
@@ -43,11 +56,36 @@
         </div>
       `).join('');
     }
+
     function addToCart(id) {
-      cart.push(id);
-      document.getElementById('cart-count').textContent = cart.length;
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCartUI();
     }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const itemsEl = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p>Your cart is empty</p>';
+      } else {
+        itemsEl.innerHTML = cart.map((item, i) => `
+          <div class="cart-item">
+            <span>${item.name}</span>
+            <span>$${item.price.toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-panel').classList.toggle('open');
+    }
+
     render();
+    updateCartUI();
   </script>
 </body>
 </html>
