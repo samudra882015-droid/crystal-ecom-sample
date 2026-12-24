@@ -8,7 +8,7 @@ test.describe('US-101 Browse Crystal Products', { tag: ['@US-101', '@shop', '@sm
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Crystal Mountain Sample' })).toBeVisible();
     await expect(page.locator('[data-testid^="product-"]')).toHaveCount(5);
-    await expect(page.getByText('Amethyst Cluster')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Amethyst Cluster' })).toBeVisible();
   });
 });
 
