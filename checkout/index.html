@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Crystal Mountain Sample</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header data-testid="site-header">
+    <div class="header-bar">
+      <a class="site-title" href="/" data-testid="site-title">Crystal Mountain Sample</a>
+      <nav class="site-nav" aria-label="Main navigation" data-testid="main-nav">
+        <a href="/#products" data-testid="nav-shop">Shop</a>
+        <a href="/cart/" data-testid="nav-cart">Cart <span class="nav-cart-count" id="nav-cart-count" data-testid="nav-cart-count" data-cart-count aria-label="items in cart">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1 id="checkout-heading">Checkout</h1>
+    <div id="checkout-empty" class="panel empty-state" data-testid="checkout-empty" hidden>
+      <p>Your cart is empty</p>
+      <a class="button" href="/#products">Continue shopping</a>
+    </div>
+    <section id="order-confirmation" class="panel" role="status" data-testid="order-confirmation" hidden>
+      <h2>Thank you! Your order has been placed.</h2>
+      <p>Order number: <strong id="order-number" data-testid="order-number"></strong></p>
+      <p>A confirmation has been sent to <span id="confirm-email" data-testid="confirm-email"></span> (demo — no email is actually sent).</p>
+      <a class="button" href="/#products" data-testid="continue-shopping">Continue shopping</a>
+    </section>
+    <div id="checkout-main" class="checkout-layout">
+      <form id="checkout-form" novalidate data-testid="checkout-form" aria-labelledby="checkout-heading">
+        <p><span class="req" aria-hidden="true">*</span> Required field</p>
+        <fieldset data-testid="shipping-section">
+          <legend>Shipping address</legend>
+          <div class="field">
+            <label for="fullName">Full name <span class="req" aria-hidden="true" data-testid="required-fullName">*</span></label>
+            <input id="fullName" name="fullName" type="text" required autocomplete="name" aria-describedby="fullName-error" data-testid="input-fullName">
+            <p class="field-error" id="fullName-error" data-testid="error-fullName" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true" data-testid="required-email">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-error" data-testid="input-email">
+            <p class="field-error" id="email-error" data-testid="error-email" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="address">Street address <span class="req" aria-hidden="true" data-testid="required-address">*</span></label>
+            <input id="address" name="address" type="text" required autocomplete="street-address" aria-describedby="address-error" data-testid="input-address">
+            <p class="field-error" id="address-error" data-testid="error-address" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="city">City <span class="req" aria-hidden="true" data-testid="required-city">*</span></label>
+            <input id="city" name="city" type="text" required autocomplete="address-level2" aria-describedby="city-error" data-testid="input-city">
+            <p class="field-error" id="city-error" data-testid="error-city" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="postcode">Postcode <span class="req" aria-hidden="true" data-testid="required-postcode">*</span></label>
+            <input id="postcode" name="postcode" type="text" required autocomplete="postal-code" aria-describedby="postcode-error" data-testid="input-postcode" inputmode="numeric">
+            <p class="field-error" id="postcode-error" data-testid="error-postcode" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="country">Country <span class="req" aria-hidden="true" data-testid="required-country">*</span></label>
+            <select id="country" name="country" required autocomplete="country-name" aria-describedby="country-error" data-testid="input-country">
+              <option value="">Select a country</option>
+              <option>New Zealand</option>
+              <option>Australia</option>
+              <option>India</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+            </select>
+            <p class="field-error" id="country-error" data-testid="error-country" aria-live="polite"></p>
+          </div>
+        </fieldset>
+        <fieldset data-testid="delivery-section">
+          <legend>Delivery option</legend>
+          <label class="radio-option"><input type="radio" name="delivery" value="standard" checked data-testid="delivery-standard"> Standard (3-5 business days) — $5.00</label>
+          <label class="radio-option"><input type="radio" name="delivery" value="express" data-testid="delivery-express"> Express (1-2 business days) — $15.00</label>
+        </fieldset>
+        <fieldset data-testid="payment-section">
+          <legend>Payment method</legend>
+          <p class="demo-note" data-testid="payment-demo-note"><strong>Demo only:</strong> no real payment is processed. Use test card 4242 4242 4242 4242.</p>
+          <div class="field">
+            <label for="cardName">Name on card <span class="req" aria-hidden="true" data-testid="required-cardName">*</span></label>
+            <input id="cardName" name="cardName" type="text" required autocomplete="cc-name" aria-describedby="cardName-error" data-testid="input-cardName">
+            <p class="field-error" id="cardName-error" data-testid="error-cardName" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cardNumber">Card number <span class="req" aria-hidden="true" data-testid="required-cardNumber">*</span></label>
+            <input id="cardNumber" name="cardNumber" type="text" required autocomplete="cc-number" aria-describedby="cardNumber-error" data-testid="input-cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242">
+            <p class="field-error" id="cardNumber-error" data-testid="error-cardNumber" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cardExpiry">Expiry (MM/YY) <span class="req" aria-hidden="true" data-testid="required-cardExpiry">*</span></label>
+            <input id="cardExpiry" name="cardExpiry" type="text" required autocomplete="cc-exp" aria-describedby="cardExpiry-error" data-testid="input-cardExpiry" placeholder="12/30">
+            <p class="field-error" id="cardExpiry-error" data-testid="error-cardExpiry" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cardCvc">CVC <span class="req" aria-hidden="true" data-testid="required-cardCvc">*</span></label>
+            <input id="cardCvc" name="cardCvc" type="text" required autocomplete="cc-csc" aria-describedby="cardCvc-error" data-testid="input-cardCvc" inputmode="numeric" placeholder="123">
+            <p class="field-error" id="cardCvc-error" data-testid="error-cardCvc" aria-live="polite"></p>
+          </div>
+        </fieldset>
+        <button type="submit" id="place-order" data-testid="place-order" disabled>Place Order</button>
+        <p class="field-error" id="form-error" data-testid="form-error" role="alert"></p>
+      </form>
+      <aside class="panel" aria-label="Order summary" data-testid="checkout-summary">
+        <h2>Order summary</h2>
+        <ul id="summary-lines" style="list-style:none;padding:0;margin:0"></ul>
+        <div class="summary-row"><span>Subtotal</span><span data-testid="checkout-subtotal"></span></div>
+        <div class="summary-row"><span>Shipping</span><span data-testid="checkout-shipping"></span></div>
+        <div class="summary-row total"><span>Total</span><span data-testid="checkout-total"></span></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/checkout.js"></script>
+</body>
+</html>

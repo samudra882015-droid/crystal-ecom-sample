@@ -27,21 +27,20 @@ test.describe('US-105 Home Page with Navigation', { tag: ['@US-105', '@home', '@
     await expect(grid).toBeInViewport();
   });
 
-  test('clicking Cart opens the cart panel and shows the current item count', async ({ page }) => {
+  // US-112 changed the header Cart link from opening the floating cart panel to navigating to the
+  // dedicated cart page (US-105 AC4 allowed "opens the cart panel or navigates to the cart view").
+  // The panel-specific checks (aria-expanded, Close button) no longer apply; the cart view and
+  // item-count assertions are kept and now target the cart page.
+  test('clicking Cart opens the cart view and shows the current item count', async ({ page }) => {
     const cartLink = page.getByTestId('nav-cart');
-    const panel = page.getByTestId('cart-panel');
 
     await expect(page.getByTestId('nav-cart-count')).toHaveText('0');
-    await expect(panel).toBeHidden();
 
     await cartLink.click();
-    await expect(panel).toBeVisible();
-    await expect(cartLink).toHaveAttribute('aria-expanded', 'true');
-    await expect(panel.getByRole('heading', { name: 'Your Cart' })).toBeVisible();
-    await expect(panel.getByText('Your cart is empty')).toBeVisible();
-
-    await panel.getByRole('button', { name: 'Close' }).click();
-    await expect(panel).toBeHidden();
+    await expect(page).toHaveURL(/\/cart\/$/);
+    await expect(page.getByRole('heading', { name: 'Your Cart' })).toBeVisible();
+    await expect(page.getByText('Your cart is empty')).toBeVisible();
+    await expect(page.getByTestId('nav-cart-count')).toHaveText('0');
   });
 
   test('Cart link count updates after adding products', async ({ page }) => {
@@ -51,10 +50,11 @@ test.describe('US-105 Home Page with Navigation', { tag: ['@US-105', '@home', '@
     await expect(page.getByTestId('nav-cart-count')).toHaveText('2');
 
     await page.getByTestId('nav-cart').click();
-    const panel = page.getByTestId('cart-panel');
-    await expect(panel).toBeVisible();
-    await expect(panel.getByText('Amethyst Cluster', { exact: true })).toBeVisible();
-    await expect(panel.getByText('Clear Quartz Point', { exact: true })).toBeVisible();
+    const cartView = page.getByTestId('cart-page');
+    await expect(cartView).toBeVisible();
+    await expect(cartView.getByRole('link', { name: 'Amethyst Cluster', exact: true })).toBeVisible();
+    await expect(cartView.getByRole('link', { name: 'Clear Quartz Point', exact: true })).toBeVisible();
+    await expect(page.getByTestId('nav-cart-count')).toHaveText('2');
   });
 
   test('product grid remains visible and functional on the home page', async ({ page }) => {
