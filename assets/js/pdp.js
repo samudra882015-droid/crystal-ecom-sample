@@ -6,13 +6,13 @@
   if (!p) {
     document.title = 'Product not found | Crystal Mountain Sample';
     root.innerHTML = '<div class="panel empty-state" data-testid="pdp-not-found"><h1>Product not found</h1>' +
-      '<p>We couldn\'t find that crystal.</p><a class="button" href="/#products" data-testid="back-to-shop">Back to shop</a></div>';
+      '<p>We couldn\'t find that crystal.</p><a class="button" href="' + Store.url('#products') + '" data-testid="back-to-shop">Back to shop</a></div>';
     return;
   }
   document.title = p.name + ' | Crystal Mountain Sample';
   var related = Store.PRODUCTS.filter(function (r) { return r.id !== p.id; }).slice(0, 4);
   root.innerHTML =
-    '<p><a href="/#products" data-testid="back-to-shop">&larr; Back to shop</a></p>' +
+    '<p><a href="' + Store.url('#products') + '" data-testid="back-to-shop">&larr; Back to shop</a></p>' +
     '<article class="pdp" data-testid="pdp-' + p.id + '">' +
       '<img class="pdp-image" src="' + p.image + '" alt="' + p.name + '" data-testid="pdp-image">' +
       '<div class="panel">' +
@@ -32,7 +32,7 @@
     '<section class="related" aria-labelledby="related-heading" data-testid="related-products">' +
       '<h2 id="related-heading">You may also like</h2><ul>' +
       related.map(function (r) {
-        return '<li><a href="/product/?id=' + r.id + '" data-testid="related-' + r.id + '">' +
+        return '<li><a href="' + Store.url('product/?id=' + r.id) + '" data-testid="related-' + r.id + '">' +
           '<img src="' + r.image + '" alt="" aria-hidden="true"><span>' + r.name + '</span></a> ' +
           '<span class="price">' + Store.money(r.price) + '</span></li>';
       }).join('') + '</ul></section>';
@@ -52,6 +52,6 @@
   });
   document.getElementById('pdp-buy').addEventListener('click', function () {
     Store.addToCart(p.id, qty());
-    location.href = '/checkout/';
+    location.href = Store.url('checkout/');
   });
 })();

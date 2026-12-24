@@ -2,6 +2,8 @@
 
 Sample e-commerce site for listing crystal products (inspired by [crystalmountain.co.nz](https://crystalmountain.co.nz/)).
 
+**Live demo:** https://samudra882015-droid.github.io/crystal-ecom-sample/
+
 Demonstrates a **software factory** approach:
 - User-story-level Playwright tests that ship with the feature
 - GitHub Actions CI that runs on every PR and main build
