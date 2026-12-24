@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Crystal Mountain Sample</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header data-testid="site-header">
+    <div class="header-bar">
+      <a class="site-title" href="/" data-testid="site-title">Crystal Mountain Sample</a>
+      <nav class="site-nav" aria-label="Main navigation" data-testid="main-nav">
+        <a href="/#products" data-testid="nav-shop">Shop</a>
+        <a href="/cart/" data-testid="nav-cart" aria-current="page">Cart <span class="nav-cart-count" id="nav-cart-count" data-testid="nav-cart-count" data-cart-count aria-label="items in cart">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Your Cart</h1>
+    <div id="cart-root" data-testid="cart-page"></div>
+  </main>
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/cart.js"></script>
+</body>
+</html>
