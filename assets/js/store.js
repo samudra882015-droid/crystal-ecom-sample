@@ -26,6 +26,25 @@
     express: { label: 'Express (1-2 business days)', price: 15.00 }
   };
   var KEY = 'crystal-mountain-cart';
+
+  /* Site base, relative to the current page, derived from this script's own src.
+   * Root pages load "assets/js/store.js" (base ""), pages in a subfolder load
+   * "../assets/js/store.js" (base "../"). This lets links built in JS work both
+   * at the server root and under a subpath such as GitHub Pages
+   * (/crystal-ecom-sample/). */
+  var SITE_BASE = (function () {
+    var script = document.currentScript || document.querySelector('script[src$="assets/js/store.js"]');
+    var src = script ? (script.getAttribute('src') || '') : '';
+    var marker = 'assets/js/store.js';
+    var i = src.indexOf(marker);
+    if (i < 0 || src.charAt(0) === '/') return '';
+    return src.slice(0, i);
+  })();
+  function url(path) {
+    path = String(path || '');
+    if (path.charAt(0) === '/') path = path.slice(1);
+    return SITE_BASE + path;
+  }
   var MAX_QTY = 99;
 
   function getProduct(id) {
@@ -91,7 +110,8 @@
     PRODUCTS: PRODUCTS, SHIPPING: SHIPPING, getProduct: getProduct,
     readCart: readCart, addToCart: addToCart, setQty: setQty, removeFromCart: removeFromCart,
     clearCart: clearCart, cartLines: cartLines, cartCount: cartCount, subtotal: subtotal,
-    money: money, updateHeaderCount: updateHeaderCount
+    money: money, updateHeaderCount: updateHeaderCount,
+    base: SITE_BASE, url: url
   };
   updateHeaderCount();
 })();

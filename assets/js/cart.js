@@ -6,7 +6,7 @@
     if (lines.length === 0) {
       root.innerHTML = '<div class="panel empty-state" data-testid="cart-empty">' +
         '<p>Your cart is empty</p>' +
-        '<a class="button" href="/#products" data-testid="continue-shopping">Continue shopping</a></div>';
+        '<a class="button" href="' + Store.url('#products') + '" data-testid="continue-shopping">Continue shopping</a></div>';
       return;
     }
     var sub = Store.subtotal();
@@ -17,7 +17,7 @@
         var p = l.product;
         return '<li class="cart-line" data-testid="cart-line-' + p.id + '">' +
           '<img src="' + p.image + '" alt="' + p.name + '" data-testid="line-thumb-' + p.id + '">' +
-          '<a href="/product/?id=' + p.id + '" data-testid="line-name-' + p.id + '">' + p.name + '</a>' +
+          '<a href="' + Store.url('product/?id=' + p.id) + '" data-testid="line-name-' + p.id + '">' + p.name + '</a>' +
           '<span data-testid="line-unit-price-' + p.id + '">' + Store.money(p.price) + '</span>' +
           '<span class="qty-control">' +
             '<button type="button" data-act="dec" data-id="' + p.id + '" aria-label="Decrease quantity of ' + p.name + '" data-testid="line-dec-' + p.id + '">&minus;</button>' +
@@ -33,8 +33,8 @@
         '<div class="summary-row"><span>Subtotal</span><span data-testid="cart-subtotal">' + Store.money(sub) + '</span></div>' +
         '<div class="summary-row"><span>Shipping (standard, flat rate)</span><span data-testid="cart-shipping">' + Store.money(ship) + '</span></div>' +
         '<div class="summary-row total"><span>Estimated total</span><span data-testid="cart-estimated-total">' + Store.money(sub + ship) + '</span></div>' +
-        '<p><a class="button" href="/checkout/" role="button" data-testid="proceed-to-checkout">Proceed to Checkout</a></p>' +
-        '<p><a href="/#products" data-testid="continue-shopping">Continue shopping</a></p>' +
+        '<p><a class="button" href="' + Store.url('checkout/') + '" role="button" data-testid="proceed-to-checkout">Proceed to Checkout</a></p>' +
+        '<p><a href="' + Store.url('#products') + '" data-testid="continue-shopping">Continue shopping</a></p>' +
       '</aside></div>';
   }
   root.addEventListener('click', function (e) {
