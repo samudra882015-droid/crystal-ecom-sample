@@ -9,21 +9,32 @@
 <body>
   <header data-testid="site-header">
     <div class="header-bar">
-      <h1>Crystal Mountain Sample</h1>
+      <h1 class="site-logo">Crystal Mountain</h1>
       <nav class="site-nav" aria-label="Main navigation" data-testid="main-nav">
         <a href="#products" data-testid="nav-shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
         <a href="cart/" data-testid="nav-cart">Cart <span class="nav-cart-count" id="nav-cart-count" data-testid="nav-cart-count" data-cart-count aria-label="items in cart">0</span></a>
       </nav>
     </div>
-    <p class="tagline">Ethically sourced crystals &amp; minerals — inspired by crystalmountain.co.nz</p>
+    <p class="tagline">Ethically sourced crystals & minerals — inspired by crystalmountain.co.nz</p>
   </header>
   <!-- Legacy cart counter kept (hidden) for US-102 tests that read #cart-count. -->
   <div id="cart-toggle" aria-hidden="true">Cart: <span id="cart-count" data-cart-count>0</span> items</div>
   <main>
     <section class="hero" data-testid="hero" aria-labelledby="hero-heading">
-      <h2 id="hero-heading">Discover ethically sourced crystals</h2>
-      <p>Hand-picked clusters, points and tumbled stones, chosen for colour, clarity and character. Browse the collection below and open any crystal for the full details.</p>
-      <a class="button" href="#products" data-testid="hero-cta">Browse the collection</a>
+      <div class="hero-content">
+        <h2 id="hero-heading">Discover ethically sourced crystals</h2>
+        <p>Hand-picked clusters, points and tumbled stones, chosen for colour, clarity and character. Browse the collection below and open any crystal for the full details.</p>
+        <a class="button" href="#products" data-testid="hero-cta">Browse the collection</a>
+      </div>
+    </section>
+    <section class="filters" aria-label="Product filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="amethyst">Amethyst</button>
+      <button class="filter-btn" data-filter="quartz">Quartz</button>
+      <button class="filter-btn" data-filter="rose">Rose Quartz</button>
+      <button class="filter-btn" data-filter="tourmaline">Tourmaline</button>
     </section>
     <h2 class="visually-plain">Shop crystals</h2>
     <div class="products" id="products" data-testid="shop-grid" aria-label="Crystal products" tabindex="-1"></div>
